@@ -1,23 +1,19 @@
-// ========== KONFIGURASI ==========
 const API_URL = "https://api.tvmaze.com";
 const GAMBAR_KOSONG =
   "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='210' height='295'><rect width='100%' height='100%' fill='%23333'/><text x='50%' y='50%' fill='%23aaa' font-size='16' text-anchor='middle'>No Image</text></svg>";
 
-// ========== AMBIL ELEMEN ==========
 const formCari = document.getElementById("form-cari");
 const inputCari = document.getElementById("input-cari");
 const daftarEl = document.getElementById("daftar");
 const statusEl = document.getElementById("status");
 const judulEl = document.getElementById("judul-daftar");
 
-// ========== FETCH DATA ==========
 async function ambilData(url) {
   const response = await fetch(url);
   if (!response.ok) throw new Error("Gagal mengambil data");
   return response.json();
 }
 
-// ========== LOAD TOP SERIES ==========
 async function loadTop() {
   statusEl.textContent = "Loading...";
   daftarEl.innerHTML = "";
@@ -34,7 +30,6 @@ async function loadTop() {
   }
 }
 
-// ========== CARI SERIES ==========
 async function cariSeries(keyword) {
   statusEl.textContent = "Loading...";
   daftarEl.innerHTML = "";
@@ -50,7 +45,6 @@ async function cariSeries(keyword) {
   }
 }
 
-// ========== TAMPILKAN DAFTAR ==========
 function tampilkanDaftar(daftarSeries) {
   if (daftarSeries.length === 0) {
     statusEl.textContent = "Series tidak ditemukan.";
@@ -73,7 +67,6 @@ function tampilkanDaftar(daftarSeries) {
     .join("");
 }
 
-// ========== EVENT PENCARIAN ==========
 formCari.addEventListener("submit", (e) => {
   e.preventDefault();
   const keyword = inputCari.value.trim();
@@ -87,6 +80,5 @@ formCari.addEventListener("submit", (e) => {
   }
 });
 
-// ========== LOAD AWAL ==========
 judulEl.textContent = "Top Series";
 loadTop();

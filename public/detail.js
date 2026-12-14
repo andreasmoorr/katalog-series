@@ -1,14 +1,11 @@
-// ========== KONFIGURASI ==========
 const API_URL = "https://api.tvmaze.com";
 const GAMBAR_KOSONG =
   "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='210' height='295'><rect width='100%' height='100%' fill='%23333'/><text x='50%' y='50%' fill='%23aaa' font-size='16' text-anchor='middle'>No Image</text></svg>";
 
-// ========== AMBIL ELEMEN & ID ==========
 const detailEl = document.getElementById("detail");
 const statusEl = document.getElementById("status");
 const id = new URLSearchParams(window.location.search).get("id");
 
-// ========== FETCH DETAIL ==========
 async function ambilDetail() {
   if (!id) {
     statusEl.textContent = "ID series tidak ditemukan.";
@@ -28,7 +25,6 @@ async function ambilDetail() {
   }
 }
 
-// ========== TAMPILKAN DETAIL ==========
 function tampilkanDetail(show) {
   statusEl.textContent = "";
   document.title = show.name;
@@ -52,5 +48,4 @@ function tampilkanDetail(show) {
     </div>`;
 }
 
-// ========== LOAD AWAL ==========
 ambilDetail();
