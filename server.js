@@ -3,10 +3,8 @@ const path = require("path");
 
 const app = express();
 const PORT = 3000;
-const JIKAN_URL = "https://api.jikan.moe/v4";
 
 app.use(express.static(path.join(__dirname, "public")));
-
 
 app.listen(PORT, () => {
   console.log(`Server jalan di http://localhost:${PORT}`);
